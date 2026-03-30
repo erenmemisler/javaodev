@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Soru 3 - Fibonacci Serisi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #sonuc {
+            font-size: 18px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Fibonacci Serisinin İlk 20 Sayısı</h2>
+    <div id="sonuc"></div>
+
+    <script>
+        let a = 0;
+        let b = 1;
+        let count = 0;
+        let maxCount = 20;
+
+        let cikti = "";
+
+        // while döngüsü kullanımı
+        while (count < maxCount) {
+            cikti += a + (count < maxCount - 1 ? ", " : "");
+            
+            let sonraki = a + b;
+            a = b;
+            b = sonraki;
+            
+            count++;
+        }
+
+        // Çıktıyı ekrana yazdırma
+        document.getElementById("sonuc").innerText = cikti;
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Soru 1 - Sepet Hesaplama</title>
+</head>
+<body>
+    <script>
+        let urunAdediGirdisi = prompt("Toplamda kaç farklı ürün gireceksiniz?");
+        let urunSayisi = parseInt(urunAdediGirdisi);
+
+        if (isNaN(urunSayisi) || urunSayisi < 1) {
+            document.write("<p>Geçersiz ürün sayısı girdiniz. Lütfen sayfayı yenileneyin.</p>");
+        } else {
+            let sepetToplam = 0;
+            let alinacakUrunler = [];
+
+            // Girilen ürün sayısı kadar çalışacak for döngüsü
+            for (let i = 0; i < urunSayisi; i++) {
+                let adi = prompt((i + 1) + ". ürün adını giriniz:");
+                
+                let fiyatGirdisi = prompt(adi + " ürününün fiyatını giriniz:");
+                let fiyat = parseFloat(fiyatGirdisi);
+
+                // Ürün fiyatı 0'dan küçük olamaz kontrolü
+                while (isNaN(fiyat) || fiyat < 0) {
+                    fiyatGirdisi = prompt("Hata: Ürün fiyatı 0'dan küçük olamaz! " + adi + " ürününün fiyatını tekrar giriniz:");
+                    fiyat = parseFloat(fiyatGirdisi);
+                }
+
+                let adetGirdisi = prompt(adi + " ürününden kaç adet alınacak?");
+                let adet = parseInt(adetGirdisi);
+
+                // Ürün adedi 1'den küçük olamaz kontrolü
+                while (isNaN(adet) || adet < 1) {
+                    adetGirdisi = prompt("Hata: Ürün adedi 1'den küçük olamaz! " + adi + " adedini tekrar giriniz:");
+                    adet = parseInt(adetGirdisi);
+                }
+
+                // Her ürün için toplam fiyatı hesaplama
+                let urunToplam = fiyat * adet;
+                sepetToplam += urunToplam;
+
+                alinacakUrunler.push({
+                    adi: adi,
+                    fiyat: fiyat,
+                    adet: adet,
+                    toplam: urunToplam
+                });
+            }
+
+            document.write("<h2>Ürün Detayları</h2>");
+            // Çıktı formatı ve ürün bazı oluşan toplamları yazdırma
+            for (let i = 0; i < alinacakUrunler.length; i++) {
+                let u = alinacakUrunler[i];
+                document.write("<p>Fiyatı " + u.fiyat + " TL olan " + u.adi + "’dan " + u.adet + " adet alındı.</p>");
+                document.write("<p>Toplam bedel: " + u.toplam + " TL</p><hr>");
+            }
+
+            // Sepet Toplamı
+            document.write("<h3>Sepet Ara Toplamı: " + sepetToplam + " TL</h3>");
+
+            // İndirim Oranları Hesaplama
+            let indirimOrani = 0;
+            if (sepetToplam >= 1000) {
+                indirimOrani = 0.10; // %10 indirim
+            } else if (sepetToplam >= 500 && sepetToplam <= 999) {
+                indirimOrani = 0.05; // %5 indirim
+            } else {
+                indirimOrani = 0; // 500 TL altı, indirim yok
+            }
+
+            let indirimMiktari = sepetToplam * indirimOrani;
+            let indirimliToplam = sepetToplam - indirimMiktari;
+
+            if (indirimOrani > 0) {
+                document.write("<h3>Uygulanan İndirim (" + (indirimOrani * 100) + "%): -" + indirimMiktari + " TL</h3>");
+            } else {
+                document.write("<h3>Uygulanan İndirim: İndirim uygulanmadı.</h3>");
+            }
+
+            document.write("<h2>İndirimli Sepet Toplamı: " + indirimliToplam + " TL</h2>");
+        }
+    </script>
+</body>
+</html>
